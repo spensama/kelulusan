@@ -1537,6 +1537,13 @@
         document.getElementById('btn-theme-toggle').addEventListener('click', () => {
             document.documentElement.classList.toggle('dark');
         });
+        // Auto-format input tanggal lahir ke dd-mm-yyyy saat mengetik
+        document.getElementById('input-tgl-lahir').addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+            if (v.length >= 5) v = `${v.slice(0, 2)}-${v.slice(2, 4)}-${v.slice(4)}`;
+            else if (v.length >= 3) v = `${v.slice(0, 2)}-${v.slice(2)}`;
+            e.target.value = v;
+        });
         document.getElementById('form-cek-kelulusan').addEventListener('submit', cekKelulusanHandler);
         document.getElementById('form-admin-login').addEventListener('submit', loginAdminHandler);
         document.getElementById('form-pengaturan').addEventListener('submit', simpanPengaturanHandler);
